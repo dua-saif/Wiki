@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: wiki
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wiki.wsgi:application
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: wiki.settings
+      - key: PYTHON_VERSION
+        value: "3.10"
+      - key: DATABASE_URL
+        value: postgresql://wiki_db_b6h3_user:KwNPMEPPI27axn2a1chQ3DHHSGwVzncO@dpg-d27978vdiees73c6mnr0-a.frankfurt-postgres.render.com/wiki_db_b6h3
